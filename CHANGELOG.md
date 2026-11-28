@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 6.1.1
+
+- Fix `quoteName()` for the `sqlsrv` driver: a `]` inside an identifier is now escaped as `]]` instead of `][`, so `fo]o` quotes to `[fo]]o]` rather than the two identifiers `[fo][o]`. By @koriym in https://github.com/auraphp/Aura.Sql/pull/256
+
 ## 6.1.0
 
 - Add `ExtendedPdo::reconnect()` to drop the current connection and connect again, re-running the connection-time queries (fixes #179). Reconnection is never automatic; see the docs for the recommended catch-then-reconnect pattern. By @harikt in https://github.com/auraphp/Aura.Sql/pull/254
