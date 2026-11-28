@@ -972,7 +972,7 @@ abstract class AbstractExtendedPdo extends PDO implements ExtendedPdoInterface
                 $this->quoteNamePrefix = '[';
                 $this->quoteNameSuffix = ']';
                 $this->quoteNameEscapeFind = ']';
-                $this->quoteNameEscapeRepl = '][';
+                $this->quoteNameEscapeRepl = ']]';
                 return;
             default:
                 $this->quoteNamePrefix = '"';
