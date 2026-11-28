@@ -971,10 +971,6 @@ abstract class AbstractExtendedPdo extends PDO implements ExtendedPdoInterface
             case 'sqlsrv':
                 $this->quoteNamePrefix = '[';
                 $this->quoteNameSuffix = ']';
-                // In a bracket-delimited identifier only the right bracket
-                // is escaped, by doubling it: QUOTENAME('abc[]def') returns
-                // [abc[]]def].
-                // https://learn.microsoft.com/en-us/sql/t-sql/functions/quotename-transact-sql
                 $this->quoteNameEscapeFind = ']';
                 $this->quoteNameEscapeRepl = ']]';
                 return;
