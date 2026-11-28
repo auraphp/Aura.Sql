@@ -769,9 +769,9 @@ class ExtendedPdoTest extends TestCase
         $this->assertSame('"foo"."""bar"""', $pdo->quoteName('foo."bar"'));
 
         $pdo = new ExtendedPdo('sqlsrv:bogus');
-        $this->assertSame('[fo][o]', $pdo->quoteName('fo]o'));
+        $this->assertSame('[fo]]o]', $pdo->quoteName('fo]o'));
         $this->assertSame('[fo[o]', $pdo->quoteName('fo[o'));
-        $this->assertSame('[foo].[[bar][]', $pdo->quoteName('foo.[bar]'));
+        $this->assertSame('[foo].[[bar]]]', $pdo->quoteName('foo.[bar]'));
 
     }
 
